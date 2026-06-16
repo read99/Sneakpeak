@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SneakPeak | Sneakers</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">SneakPeak</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li class="dropdown">
+                <a href="shop.html">Shop ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="shop.html">Men</a></li>
+                    <li><a href="shop.html">Women</a></li>
+                    <li><a href="shop.html">Sale</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="guide.html">Guide</a></li>
+            <li><a href="catalog.html">Catalog</a></li>
+            <li><a href="cart.html" id="cartNavLink">🛒 Cart (<span id="cartCount">0</span>)</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1 id="heroBannerText" style="transition: opacity 0.4s;">Step Into Style</h1>
+            <p>Premium sneakers for street & sport</p>
+            <a href="shop.html" class="hero-btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Sneakers -->
+    <section class="products">
+        <h2>Featured Sneakers</h2>
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa" alt="Sneaker">
+                <h3>Air Runner</h3>
+                <p>$129</p>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519" alt="Sneaker">
+                <h3>Street Pro</h3>
+                <p>$149</p>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1603808033192-082d6919d3e1" alt="Sneaker">
+                <h3>Urban Flex</h3>
+                <p>$139</p>
+            </div>
+
+        </div>
+        <!-- BACK TO TOP -->
+    <button id="backToTopBtn" onclick="scrollToTop()"
+        style="display:none; position:fixed; bottom:30px; right:30px; padding:12px 16px;
+               background:#ff3c00; color:white; border:none; border-radius:50px;
+               font-size:20px; cursor:pointer; z-index:9999; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+        ↑
+    </button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

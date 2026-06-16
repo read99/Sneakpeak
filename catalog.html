@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SneakPeak | Catalog</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">SneakPeak</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li class="dropdown">
+                <a href="shop.html">Shop ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="shop.html">Men</a></li>
+                    <li><a href="shop.html">Women</a></li>
+                    <li><a href="shop.html">Sale</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="guide.html">Guide</a></li>
+            <li><a href="catalog.html">Catalog</a></li>
+            <li><a href="cart.html" id="cartNavLink">🛒 Cart (<span id="cartCount">0</span>)</a></li>
+        </ul>
+    </nav>
+
+    <!-- CATALOG -->
+    <section class="catalog-section">
+        <h1>Sneaker Catalog</h1>
+        <p>Browse all sneaker models and their details below.</p>
+
+        <table class="catalog-table" id="catalogTable">
+            <thead>
+                <tr>
+                    <th>Info</th>
+                    <th>Type</th>
+                    <th>Brand</th>
+                    <th>Price</th>
+                    <th>Color</th>
+                    <th>Size</th>
+                    <th>Extra Info</th>
+                    <th>Special</th>
+                    <th>Discount Price</th>
+                </tr>
+            </thead>
+            <tbody id="catalogTableBody"></tbody>
+        </table>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        renderCatalogTable();
+    </script>
+</body>
+</html>

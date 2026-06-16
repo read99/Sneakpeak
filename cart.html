@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SneakPeak | Cart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="logo">SneakPeak</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li class="dropdown">
+                <a href="shop.html">Shop ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="shop.html">Men</a></li>
+                    <li><a href="shop.html">Women</a></li>
+                    <li><a href="shop.html">Sale</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="guide.html">Guide</a></li>
+            <li><a href="catalog.html">Catalog</a></li>
+            <li><a href="cart.html" id="cartNavLink">🛒 Cart (<span id="cartCount">0</span>)</a></li>
+        </ul>
+    </nav>
+
+    <!-- CART SECTION -->
+    <section class="cart-page">
+        <h2>Your Cart 🛒</h2>
+
+        <div id="emptyMsg" class="cart-empty" style="display:none;">
+            <p>Your cart is empty.</p>
+            <a href="shop.html" class="hero-btn">Browse Sneakers</a>
+        </div>
+
+        <div id="cartContents">
+            <table class="cart-table" id="cartTable">
+                <thead>
+                    <tr>
+                        <th>Sneaker</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Subtotal</th>
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+                <tbody id="cartBody"></tbody>
+            </table>
+
+            <div class="cart-footer">
+                <div class="cart-total">
+                    Total: <span id="cartTotal">$0</span>
+                </div>
+                <div class="cart-actions">
+                    <button id="clearCartBtn" onclick="clearCart()">🗑 Clear Cart</button>
+                    <button id="checkoutBtn" onclick="checkout()">✅ Checkout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHECKOUT SUCCESS MODAL -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <h2>Order Placed! 🎉</h2>
+            <p id="checkoutSummary"></p>
+            <button id="closeCheckoutModal">Close</button>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function renderCart() {
+            const cart = getCart();
+            const tbody = document.getElementById('cartBody');
+            const totalEl = document.getElementById('cartTotal');
+            const emptyMsg = document.getElementById('emptyMsg');
+            const cartContents = document.getElementById('cartContents');
+
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                cartContents.style.display = 'none';
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+            cartContents.style.display = 'block';
+            tbody.innerHTML = '';
+
+            let grandTotal = 0;
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.qty;
+                grandTotal += subtotal;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>👟 ${item.name}</td>
+                    <td>$${item.price}</td>
+                    <td>
+                        <div class="qty-control">
+                            <button onclick="changeQty(${index}, -1)">−</button>
+                            <span>${item.qty}</span>
+                            <button onclick="changeQty(${index}, 1)">+</button>
+                        </div>
+                    </td>
+                    <td>$${subtotal}</td>
+                    <td><button class="remove-btn" onclick="removeItem(${index})">✕</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            totalEl.textContent = '$' + grandTotal;
+        }
+
+        function changeQty(index, delta) {
+            const cart = getCart();
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            saveCart(cart);
+            updateCartCount();
+            renderCart();
+        }
+
+        function removeItem(index) {
+            const cart = getCart();
+            cart.splice(index, 1);
+            saveCart(cart);
+            updateCartCount();
+            renderCart();
+        }
+
+        function clearCart() {
+            if (!confirm('Clear your entire cart?')) return;
+            saveCart([]);
+            updateCartCount();
+            renderCart();
+        }
+
+        function checkout() {
+            const cart = getCart();
+            if (cart.length === 0) return;
+
+            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const summary = cart.map(i => `${i.qty}x ${i.name}`).join(', ');
+
+            const promises = cart.flatMap(item =>
+                Array.from({ length: item.qty }, () =>
+                    fetch(`http://localhost:3000/add/${encodeURIComponent(item.name)}/${item.price}`)
+                        .then(r => r.json())
+                )
+            );
+
+            Promise.all(promises).then(() => {
+                document.getElementById('checkoutSummary').textContent =
+                    `You ordered: ${summary}. Total: $${total}`;
+                $('#checkoutModal').fadeIn();
+                saveCart([]);
+                updateCartCount();
+                renderCart();
+            });
+        }
+
+        $('#closeCheckoutModal').click(function () {
+            $('#checkoutModal').fadeOut();
+        });
+
+        renderCart();
+        updateCartCount();
+    </script>
+</body>
+</html>

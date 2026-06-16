@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SneakPeak | Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="logo">SneakPeak</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li class="dropdown">
+                <a href="shop.html">Shop ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="shop.html">Men</a></li>
+                    <li><a href="shop.html">Women</a></li>
+                    <li><a href="shop.html">Sale</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="guide.html">Guide</a></li>
+            <li><a href="catalog.html">Catalog</a></li>
+            <li><a href="cart.html" id="cartNavLink">🛒 Cart (<span id="cartCount">0</span>)</a></li>
+        </ul>
+    </nav>
+
+    <!-- SHOP SECTION -->
+    <section class="products">
+        <h2>Shop Sneakers</h2>
+        <p>Choose your next pair 👟</p>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa" alt="Air Runner">
+                <h3>Air Runner</h3>
+                <p>$129</p>
+                <button onclick="addToCart('Air Runner', 129)">Add to Cart 🛒</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519" alt="Street Pro">
+                <h3>Street Pro</h3>
+                <p>$149</p>
+                <button onclick="addToCart('Street Pro', 149)">Add to Cart 🛒</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1603808033192-082d6919d3e1" alt="Urban Flex">
+                <h3>Urban Flex</h3>
+                <p>$139</p>
+                <button onclick="addToCart('Urban Flex', 139)">Add to Cart 🛒</button>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Night Boost">
+                <h3>Night Boost</h3>
+                <p>$159</p>
+                <button onclick="addToCart('Night Boost', 159)">Add to Cart 🛒</button>
+            </div>
+
+        </div>
+    </section>
+
+    <hr>
+    <div id="orderDisplay"></div>
+
+    <!-- PURCHASE MODAL -->
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <h2>Purchase Successful 🎉</h2>
+            <p id="modalText"></p>
+            <button id="closeModal">Close</button>
+        </div>
+    </div>
+
+    <!-- CART TOAST -->
+    <div id="cartToast"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
